@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>32nd Man — Radio spots for local businesses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green: #1B7A3E;
+    --green-bright: #4CBB17;
+    --green-deep: #1B7A3E;
+    --green-mid: #146030;
+    --silver: #A6ACA8;
+    --silver-light: #D8D6CE;
+    --paper: #F2F1EA;
+    --paper-line: #D7D3C5;
+    --ink: #14201B;
+    --mist: #7C8B85;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--green-deep);
+    color:var(--paper);
+    font-family:'Work Sans', sans-serif;
+    line-height:1.5;
+  }
+  .display{ font-family:'Big Shoulders Display', sans-serif; font-weight:800; letter-spacing:0.01em; }
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+
+  .hero{
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    padding: 6vw 6vw 4vw;
+    background:
+      radial-gradient(ellipse at 20% -10%, rgba(23,168,118,0.14), transparent 55%),
+      linear-gradient(180deg, var(--green-mid) 0%, var(--green-deep) 100%);
+    border-bottom: 1px solid rgba(174,182,180,0.18);
+  }
+  .brand-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:1rem;
+    flex-wrap:wrap;
+  }
+  .brand{
+    font-size:clamp(1.1rem, 2vw, 1.4rem);
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+  }
+  .brand span{ color:var(--silver-light); }
+  .on-air{
+    display:flex;
+    align-items:center;
+    gap:0.5rem;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    color:var(--silver);
+  }
+  .dot{
+    width:8px; height:8px; border-radius:50%;
+    background:var(--silver-light);
+    box-shadow:0 0 8px var(--silver-light);
+    animation:pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:0.35;} }
+
+  .hero-main{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    gap:1.6rem;
+    padding: 4vw 0;
+  }
+  .countdown-wrap{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:0.6rem;
+  }
+  .countdown{
+    font-size:clamp(5rem, 18vw, 11rem);
+    line-height:0.9;
+    color:var(--paper);
+    font-variant-numeric: tabular-nums;
+    position:relative;
+  }
+  .countdown .unit{
+    font-family:'IBM Plex Mono', monospace;
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    color:var(--silver-light);
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    display:block;
+    margin-top:0.4rem;
+  }
+  .bar-track{
+    width: min(480px, 80vw);
+    height:3px;
+    background: rgba(174,182,180,0.18);
+    border-radius:2px;
+    overflow:hidden;
+  }
+  .bar-fill{
+    height:100%;
+    width:100%;
+    background:var(--silver-light);
+    transform-origin:left;
+    animation: drain 30s linear infinite;
+  }
+  @keyframes drain{ from{transform:scaleX(1);} to{transform:scaleX(0);} }
+
+  .tagline{
+    font-size:clamp(1.6rem, 4vw, 2.6rem);
+    max-width:18ch;
+    line-height:1.15;
+  }
+  .tagline em{
+    font-style:normal;
+    color:var(--ink);
+  }
+  .sub{
+    color:var(--silver);
+    max-width:42ch;
+    font-size:1rem;
+  }
+  .cta-row{
+    display:flex; gap:1rem; flex-wrap:wrap; justify-content:center; margin-top:0.5rem;
+  }
+  .btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.8rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    padding:0.9rem 1.6rem;
+    border-radius:2px;
+    text-decoration:none;
+    transition: all 0.15s ease;
+    display:inline-block;
+  }
+  .btn-primary{
+    background:var(--silver);
+    color:var(--green-deep);
+    font-weight:600;
+  }
+  .btn-primary:hover{ background:#BCC2BE; }
+  .btn-ghost{
+    border:1px solid rgba(166,172,168,0.5);
+    color:var(--paper);
+  }
+  .btn-ghost:hover{ border-color:var(--silver-light); color:var(--silver-light); }
+
+  .scroll-cue{
+    text-align:center;
+    color:var(--silver);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+  }
+
+  .intro{
+    background:var(--paper);
+    color:var(--ink);
+    padding: 6vw;
+  }
+  .intro-inner{
+    max-width:760px;
+    margin:0 auto;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.75rem;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    color:var(--green);
+    margin-bottom:1rem;
+    display:block;
+  }
+  .intro h2{
+    font-family:'Big Shoulders Display', sans-serif;
+    font-weight:800;
+    font-size:clamp(1.8rem, 4vw, 2.8rem);
+    line-height:1.1;
+    margin-bottom:1.2rem;
+    max-width:18ch;
+  }
+  .intro p{
+    font-size:1.05rem;
+    max-width:56ch;
+    color:#4A4A42;
+  }
+  .credibility-row{
+    display:flex;
+    gap:2.5rem;
+    flex-wrap:wrap;
+    margin-top:2.5rem;
+    padding-top:2rem;
+    border-top:1px solid var(--paper-line);
+  }
+  .credibility-stat .num{
+    font-family:'Big Shoulders Display', sans-serif;
+    font-weight:800;
+    font-size:2.4rem;
+    color:var(--green);
+    line-height:1;
+  }
+  .credibility-stat .label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--mist);
+    margin-top:0.3rem;
+  }
+
+  .contrast{
+    background:var(--green-deep);
+    padding:6vw;
+  }
+  .contrast-head{
+    max-width:640px;
+    margin:0 auto 3rem;
+    text-align:center;
+  }
+  .contrast-head h2{
+    font-family:'Big Shoulders Display', sans-serif;
+    font-weight:800;
+    font-size:clamp(1.8rem, 4vw, 2.6rem);
+    margin-bottom:1rem;
+  }
+  .contrast-head p{ color:var(--silver); font-size:1rem; }
+  .vs-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:0;
+    max-width:900px;
+    margin:0 auto;
+    border:1px solid rgba(174,182,180,0.25);
+    border-radius:3px;
+    overflow:hidden;
+  }
+  @media (max-width:640px){ .vs-grid{ grid-template-columns:1fr; } }
+  .vs-col{
+    padding:2rem 1.8rem;
+  }
+  .vs-col.bad{
+    background:rgba(255,255,255,0.03);
+    color:var(--silver);
+  }
+  .vs-col.good{
+    background:var(--green-mid);
+    color:var(--paper);
+    border-left:1px solid rgba(174,182,180,0.25);
+  }
+  @media (max-width:640px){ .vs-col.good{ border-left:none; border-top:1px solid rgba(174,182,180,0.25); } }
+  .vs-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    margin-bottom:1rem;
+    display:block;
+  }
+  .vs-col.bad .vs-label{ color:#8B948F; }
+  .vs-col.good .vs-label{ color:var(--green-bright); }
+  .vs-col p{ font-size:0.98rem; font-style:italic; }
+  .vs-col.bad p{ opacity:0.75; }
+
+  .spots{
+    background:var(--paper);
+    color:var(--ink);
+    padding: 6vw;
+  }
+  .spots-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    flex-wrap:wrap;
+    gap:1rem;
+    margin-bottom:3rem;
+  }
+  .spots-head h2{
+    font-family:'Big Shoulders Display', sans-serif;
+    font-weight:800;
+    font-size:clamp(1.8rem, 4vw, 2.6rem);
+  }
+  .spots-head span{
+    color:var(--mist);
+    font-size:0.75rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+  }
+  .cards{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap:1.5rem;
+  }
+  .card{
+    background:#fff;
+    color:var(--ink);
+    border:1px solid var(--paper-line);
+    border-radius:3px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+  }
+  .ruler{
+    display:flex;
+    justify-content:space-between;
+    padding:0.7rem 1.1rem;
+    background:var(--green-deep);
+    color:var(--silver);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.65rem;
+    letter-spacing:0.1em;
+  }
+  .ruler span:first-child{ color:var(--silver-light); }
+  .card-body{
+    padding:1.4rem 1.1rem 1.6rem;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    gap:0.9rem;
+  }
+  .card-tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--green);
+  }
+  .card-script{
+    font-size:0.95rem;
+    color:#33322A;
+    border-left:2px solid var(--paper-line);
+    padding-left:0.9rem;
+  }
+  .card-script .vo{
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.65rem;
+    letter-spacing:0.1em;
+    color:var(--green);
+    margin-bottom:0.3rem;
+  }
+
+  .ai-section{
+    background:var(--green-mid);
+    padding:6vw;
+  }
+  .ai-inner{
+    max-width:760px;
+    margin:0 auto;
+  }
+  .ai-inner .eyebrow{ color:var(--silver-light); }
+  .ai-inner h2{
+    font-family:'Big Shoulders Display', sans-serif;
+    font-weight:800;
+    font-size:clamp(1.8rem, 4vw, 2.6rem);
+    line-height:1.1;
+    margin-bottom:1.2rem;
+    max-width:20ch;
+  }
+  .ai-inner p{
+    color:var(--silver-light);
+    font-size:1.05rem;
+    max-width:58ch;
+    margin-bottom:1rem;
+  }
+  .ai-tags{
+    display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:1.5rem;
+  }
+  .ai-tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    padding:0.5rem 0.9rem;
+    border:1px solid rgba(174,182,180,0.35);
+    border-radius:2px;
+    color:var(--silver);
+  }
+
+  .how{
+    background:var(--paper);
+    color:var(--ink);
+    padding:6vw;
+  }
+  .how-inner{ max-width:900px; margin:0 auto; }
+  .how h2{
+    font-family:'Big Shoulders Display', sans-serif;
+    font-weight:800;
+    font-size:clamp(1.8rem, 4vw, 2.6rem);
+    margin-bottom:2.5rem;
+  }
+  .steps{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap:2rem;
+  }
+  .step{
+    border-top:2px solid var(--ink);
+    padding-top:1rem;
+  }
+  .step-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.8rem;
+    color:var(--green);
+    display:block;
+    margin-bottom:0.6rem;
+  }
+  .step h3{
+    font-size:1.15rem;
+    margin-bottom:0.5rem;
+  }
+  .step p{
+    color:#4A4A42;
+    font-size:0.95rem;
+  }
+
+  .contact{
+    background:var(--green-deep);
+    padding:8vw 6vw;
+    text-align:center;
+    border-top:1px solid rgba(174,182,180,0.18);
+  }
+  .contact h2{
+    font-family:'Big Shoulders Display', sans-serif;
+    font-weight:800;
+    font-size:clamp(2rem, 6vw, 3.4rem);
+    max-width:16ch;
+    margin:0 auto 1rem;
+  }
+  .contact h2 em{ font-style:normal; color:var(--ink); }
+  .contact p{
+    color:var(--silver);
+    max-width:40ch;
+    margin:0 auto 2rem;
+  }
+
+  footer{
+    padding:2rem 6vw;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:1rem;
+    color:var(--silver);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    background:var(--green-deep);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .dot, .bar-fill{ animation:none; }
+  }
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--silver-light);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="brand-row">
+    <div class="brand">32<span>nd</span> Man</div>
+    <div class="on-air"><span class="dot"></span> On air in 30</div>
+  </div>
+
+  <div class="hero-main">
+    <div class="countdown-wrap">
+      <div class="countdown mono" id="countdown">30</div>
+      <span class="unit">seconds. that's it.</span>
+      <div class="bar-track"><div class="bar-fill" id="barFill"></div></div>
+    </div>
+
+    <h1 class="tagline display">You only get 30 seconds. <em>Better make 'em count.</em></h1>
+    <p class="sub">Radio spots for local businesses, written by someone who's spent years making thirty seconds count — and won't waste any of yours.</p>
+
+    <div class="cta-row">
+      <a href="#contact" class="btn btn-primary">Get your spot written</a>
+      <a href="#spots" class="btn btn-ghost">Hear the approach</a>
+    </div>
+  </div>
+
+  <div class="scroll-cue">↓ scroll</div>
+</section>
+
+<section class="intro">
+  <div class="intro-inner">
+    <span class="eyebrow">Who's writing</span>
+    <h2>Radio copy. Client-side writing. Real sales experience.</h2>
+    <p>I'm Jimmy Hauck. I've written spots inside radio, written for clients directly, and spent real time in sales — the kind where nobody signs unless the pitch actually lands. That mix is what shapes every script: I know what makes a stranger say yes, and I know how little time you actually get to earn it.</p>
+
+    <div class="credibility-row">
+      <div class="credibility-stat">
+        <div class="num display">900+</div>
+        <div class="label">spots written</div>
+      </div>
+      <div class="credibility-stat">
+        <div class="num display">Radio</div>
+        <div class="label">where it started</div>
+      </div>
+      <div class="credibility-stat">
+        <div class="num display">Sales</div>
+        <div class="label">where the instinct came from</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contrast">
+  <div class="contrast-head">
+    <h2 class="display">Why not just prompt it yourself?</h2>
+    <p>Generic AI writes generic ads. It doesn't know your market, your competitor down the street, or the difference between a slow Tuesday and a Saturday rush. Here's the difference in practice.</p>
+  </div>
+  <div class="vs-grid">
+    <div class="vs-col bad">
+      <span class="vs-label mono">Generic AI</span>
+      <p>"Introducing an incredible offer you won't want to miss! Visit us today and experience unbeatable value like never before!"</p>
+      <p style="font-style:normal; font-size:0.8rem; color:#6E7873; margin-top:0.8rem;">Sounds like a robot hawking a mattress. Because it basically is.</p>
+    </div>
+    <div class="vs-col good">
+      <span class="vs-label mono">32nd Man</span>
+      <p>"Your check engine light isn't a suggestion. It's a countdown. Harlan's Garage — diagnosed today, fixed by five."</p>
+    </div>
+  </div>
+</section>
+
+<section class="spots" id="spots">
+  <div class="spots-head">
+    <h2 class="display">Recent spots</h2>
+    <span class="mono">:15, :30, and :60 — timed to the tick</span>
+  </div>
+  <div class="cards">
+
+    <div class="card">
+      <div class="ruler"><span>00:00</span><span>00:15</span><span>00:30</span></div>
+      <div class="card-body">
+        <span class="card-tag">Auto shop</span>
+        <div class="card-script">
+          <span class="vo">VO — warm, no-nonsense</span>
+          "Your check engine light isn't a suggestion. It's a countdown. Harlan's Garage — diagnosed today, fixed by five. No loaner runaround, no upsell theater. Just the truck, fixed."
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ruler"><span>00:00</span><span>00:15</span><span>00:30</span></div>
+      <div class="card-body">
+        <span class="card-tag">Bakery</span>
+        <div class="card-script">
+          <span class="vo">VO — bright, unhurried</span>
+          "Six a.m., the ovens are already going at Miller Street Bakery. By the time you're up, the sourdough's cooled and the coffee's on. Some mornings deserve a head start."
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ruler"><span>00:00</span><span>00:15</span><span>00:30</span></div>
+      <div class="card-body">
+        <span class="card-tag">Law firm</span>
+        <div class="card-script">
+          <span class="vo">VO — measured, direct</span>
+          "Nobody plans for a bad accident. That's the point of Cole & Reyes — we've already planned for it. Free consult, real answers, before you sign anything you don't understand."
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="ai-section">
+  <div class="ai-inner">
+    <span class="eyebrow mono" style="color:var(--silver-light);">The system behind it</span>
+    <h2 class="display">I built something to write like me. I call it Dex.</h2>
+    <p>Dex is trained on my own scripts and sales instincts — not a general-purpose model guessing at tone. It takes your brief and writes a first pass the way I would: same rhythm, same instinct for where thirty seconds actually goes. I read every line before it reaches you. If it doesn't sound like me, it doesn't go out.</p>
+    <div class="ai-tags">
+      <span class="ai-tag">:15 spots</span>
+      <span class="ai-tag">:30 spots</span>
+      <span class="ai-tag">:60 spots</span>
+      <span class="ai-tag">Human final pass</span>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="how-inner">
+    <h2>How a spot gets made</h2>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num mono">01</span>
+        <h3>You send the brief</h3>
+        <p>What you sell, who you're talking to, what the spot needs to do. Fifteen minutes on the phone or a form — your call.</p>
+      </div>
+      <div class="step">
+        <span class="step-num mono">02</span>
+        <h3>A draft comes back fast</h3>
+        <p>Timed and read aloud before it ever reaches you — if it doesn't fit the length at a natural pace, it gets cut.</p>
+      </div>
+      <div class="step">
+        <span class="step-num mono">03</span>
+        <h3>You take it to the booth</h3>
+        <p>Studio-ready copy, formatted for a VO or your own station's talent. No extra production tacked on unless you want it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how" style="padding-top:0;">
+  <div class="how-inner" style="border-top:1px solid var(--paper-line); padding-top:3rem; text-align:center;">
+    <span class="eyebrow mono" style="color:var(--green);">The offer</span>
+    <h2 style="max-width:22ch; margin:0 auto 1rem;">Your first :30 is free.</h2>
+    <p style="color:#4A4A42; max-width:52ch; margin:0 auto; font-size:1.05rem;">Like it enough to hire me? Fantastic — I'll set my alarm and be early for our meeting. Don't like it? We'll never speak of the incident again.</p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2 class="display">The clock's already running. <em>Let's write something worth it.</em></h2>
+  <p>Tell me about your business and I'll send a sample script back — no charge to see if it lands.</p>
+  <a href="mailto:jim.hauck@32ndman.com" class="btn btn-primary">jim.hauck@32ndman.com</a>
+</section>
+
+<footer>
+  <span>32nd Man — written by Jimmy Hauck, Philly / PA</span>
+  <span>:15 / :30 / :60 — or it doesn't run</span>
+</footer>
+
+<script>
+  (function(){
+    const el = document.getElementById('countdown');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce){ el.textContent = '30'; return; }
+    let n = 30;
+    el.textContent = n;
+    setInterval(() => {
+      n = n <= 0 ? 30 : n - 1;
+      el.textContent = n;
+    }, 1000);
+  })();
+</script>
+
+</body>
+</html>
